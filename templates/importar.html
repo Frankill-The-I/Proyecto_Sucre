@@ -1,38 +1,57 @@
 <!DOCTYPE html>
-<html lang="">
-  <head>
-    <meta charset="utf-8">
-    <title></title>
-  </head>
-  <body>
-    <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Importar Estudiantes</title>
+    <title>Importar Estudiantes por Año y Sección</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
-    <div class="container mt-5">
-        <a href="/" class="btn btn-secondary mb-3">← Volver al Inicio</a>
-        <h2>Módulo de Importación Masiva (Excel)</h2>
-        <p class="text-muted">Sube la sábana de datos actual (.xlsx). Columnas requeridas mínimas: Cedula, Nombre, Apellido.</p>
-        
-        <!-- Mensajes Flash -->
-        with get_flashed_messages(with_categories=true) as messages:
-            if messages:
-                for category, message in messages:
+    <div class="container mt-4 mb-5">
+        <a href="/estudiantes" class="btn btn-secondary btn-sm mb-3">← Volver a Estudiantes</a>
+        <h2>Cargar Estudiantes desde Excel (por Año y Sección)</h2>
+        <p class="text-muted">Selecciona el año y la sección para esta carga y sube el archivo <code>.xlsx</code>.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
                     <div class="alert alert-{{ category }}">{{ message }}</div>
-                
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
         <form action="/importar" method="POST" enctype="multipart/form-data" class="card p-4 shadow-sm">
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Año Cursante</label>
+                    <select name="ano" class="form-select" required>
+                        <option value="" selected disabled>Selecciona el año...</option>
+                        <option value="1er Año">1er Año</option>
+                        <option value="2do Año">2do Año</option>
+                        <option value="3er Año">3er Año</option>
+                        <option value="4to Año">4to Año</option>
+                        <option value="5to Año">5to Año</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Sección</label>
+                    <input type="text" name="seccion" class="form-control" placeholder="Ej. A, B, C" required>
+                </div>
+            </div>
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="forzar_grupo" name="forzar_grupo" checked>
+                <label class="form-check-label" for="forzar_grupo">
+                    Asignar este Año y Sección a todos los estudiantes de este archivo Excel
+                </label>
+            </div>
+
             <div class="mb-3">
                 <label class="form-label">Seleccionar Archivo Excel (.xlsx)</label>
                 <input class="form-control" type="file" name="archivo_excel" accept=".xlsx" required>
             </div>
-            <button type="submit" class="btn btn-primary">Cargar Estudiantes a la Base de Datos</button>
+
+            <button type="submit" class="btn btn-primary">Importar Estudiantes</button>
         </form>
     </div>
 </body>
-</html>
-  </body>
 </html>
