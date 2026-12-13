@@ -20,5 +20,6 @@ An offline-first web application built with **Flask**, **Flask-SQLAlchemy**, **S
 ## Setup & Local Run
 1. Clone the repository and enter the project directory:
    ```bash
-   git clone [https://github.com/Frankill-The-I/](https://github.com/Frankill-The-I/)<repo-name>.git
+   git clone https://github.com/Frankill-The-I/Proyecto_Sucre.git
    cd <repo-name>
+   
